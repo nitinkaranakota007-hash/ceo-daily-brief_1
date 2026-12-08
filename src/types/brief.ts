@@ -390,3 +390,65 @@ export interface SimulationScenario {
   updatedAt: string;
 }
 
+export interface AiMessage {
+  id: string;
+  conversationId: string;
+  role: 'user' | 'assistant' | 'system';
+  content: string;
+  citedTaskIds?: string[];
+  createdAt: string;
+}
+
+export interface AiConversation {
+  id: string;
+  title: string;
+  messages: AiMessage[];
+  createdAt: string;
+  updatedAt: string;
+}
+
+export type MeetingReviewStatus = 'pending' | 'reviewed' | 'applied';
+
+export interface ExtractedMeetingAction {
+  id: string;
+  meetingId: string;
+  title: string;
+  suggestedOwner: string;
+  suggestedDue: string;
+  hours: number;
+  priority: number;
+  status: 'pending' | 'accepted' | 'rejected';
+  createdTaskId: string | null;
+}
+
+export interface ExtractedMeetingDecision {
+  id: string;
+  meetingId: string;
+  title: string;
+  description: string;
+  category: string;
+  priority: string;
+  status: 'pending' | 'accepted' | 'rejected';
+  createdDecisionId: string | null;
+}
+
+export interface MeetingRecord {
+  id: string;
+  title: string;
+  meetingDate: string;
+  description: string;
+  transcriptOrNotes: string;
+  summary: string;
+  keyPoints: string[];
+  risks: string[];
+  unresolvedQuestions: string[];
+  participants: string[];
+  reviewStatus: MeetingReviewStatus;
+  extractedActions: ExtractedMeetingAction[];
+  extractedDecisions: ExtractedMeetingDecision[];
+  createdByEmail: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+

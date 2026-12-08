@@ -8,6 +8,8 @@ import {
   LogOut,
   Menu,
   ShieldAlert,
+  Sparkles,
+  Video,
   X,
 } from 'lucide-react';
 import type { AuthUser } from '../types/brief';
@@ -18,6 +20,8 @@ export type CommandView =
   | 'activity'
   | 'dependencies'
   | 'simulator'
+  | 'ask-ai'
+  | 'meetings'
   | 'access-audit';
 
 interface SidebarProps {
@@ -180,6 +184,38 @@ export function Sidebar({
           >
             <FlaskConical className="w-[16px] h-[16px] shrink-0" aria-hidden="true" />
             <span>What-If Simulator</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              onSelectView('ask-ai');
+              onCloseMobile();
+            }}
+            className={`w-full flex items-center gap-[10px] px-[10px] py-[8px] rounded-[6px] font-label text-[13px] leading-[18px] font-semibold transition-colors duration-100 ${
+              activeView === 'ask-ai'
+                ? 'bg-primary text-on-primary'
+                : 'text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface'
+            }`}
+          >
+            <Sparkles className="w-[16px] h-[16px] shrink-0 text-indigo-500" aria-hidden="true" />
+            <span>Ask Workspace AI</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              onSelectView('meetings');
+              onCloseMobile();
+            }}
+            className={`w-full flex items-center gap-[10px] px-[10px] py-[8px] rounded-[6px] font-label text-[13px] leading-[18px] font-semibold transition-colors duration-100 ${
+              activeView === 'meetings'
+                ? 'bg-primary text-on-primary'
+                : 'text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface'
+            }`}
+          >
+            <Video className="w-[16px] h-[16px] shrink-0 text-indigo-500" aria-hidden="true" />
+            <span>Smart Meetings</span>
           </button>
 
           <button

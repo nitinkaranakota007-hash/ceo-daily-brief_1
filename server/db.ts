@@ -254,6 +254,82 @@ export function initSchema(): void {
       FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
     );
 
+    CREATE TABLE IF NOT EXISTS ai_conversations (
+      id TEXT PRIMARY KEY,
+      workspace_id TEXT NOT NULL,
+      user_id TEXT NOT NULL,
+      title TEXT NOT NULL,
+      created_at TEXT NOT NULL,
+      updated_at TEXT NOT NULL,
+      FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE,
+      FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+    );
+
+    CREATE TABLE IF NOT EXISTS ai_messages (
+      id TEXT PRIMARY KEY,
+      conversation_id TEXT NOT NULL,
+      workspace_id TEXT NOT NULL,
+      role TEXT NOT NULL CHECK(role IN ('user', 'assistant', 'system')),
+      content TEXT NOT NULL,
+      cited_task_ids_json TEXT NOT NULL DEFAULT '[]',
+      created_at TEXT NOT NULL,
+      FOREIGN KEY (conversation_id) REFERENCES ai_conversations(id) ON DELETE CASCADE,
+      FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
+    );
+
+    CREATE TABLE IF NOT EXISTS meetings (
+      id TEXT PRIMARY KEY,
+      workspace_id TEXT NOT NULL,
+      title TEXT NOT NULL,
+      meeting_date TEXT NOT NULL,
+      description TEXT NOT NULL DEFAULT '',
+      transcript_or_notes TEXT NOT NULL,
+      summary TEXT NOT NULL,
+      key_points_json TEXT NOT NULL DEFAULT '[]',
+      risks_json TEXT NOT NULL DEFAULT '[]',
+      unresolved_questions_json TEXT NOT NULL DEFAULT '[]',
+      review_status TEXT NOT NULL DEFAULT 'pending' CHECK(review_status IN ('pending', 'reviewed', 'applied')),
+      created_by_email TEXT NOT NULL,
+      created_at TEXT NOT NULL,
+      updated_at TEXT NOT NULL,
+      FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
+    );
+
+    CREATE TABLE IF NOT EXISTS meeting_participants (
+      id TEXT PRIMARY KEY,
+      meeting_id TEXT NOT NULL,
+      member_id TEXT,
+      member_name TEXT NOT NULL,
+      FOREIGN KEY (meeting_id) REFERENCES meetings(id) ON DELETE CASCADE
+    );
+
+    CREATE TABLE IF NOT EXISTS meeting_extracted_actions (
+      id TEXT PRIMARY KEY,
+      meeting_id TEXT NOT NULL,
+      title TEXT NOT NULL,
+      suggested_owner TEXT NOT NULL,
+      suggested_due TEXT NOT NULL,
+      hours REAL NOT NULL,
+      priority INTEGER NOT NULL,
+      status TEXT NOT NULL DEFAULT 'pending' CHECK(status IN ('pending', 'accepted', 'rejected')),
+      created_task_id TEXT,
+      FOREIGN KEY (meeting_id) REFERENCES meetings(id) ON DELETE CASCADE,
+      FOREIGN KEY (created_task_id) REFERENCES tasks(id) ON DELETE SET NULL
+    );
+
+    CREATE TABLE IF NOT EXISTS meeting_extracted_decisions (
+      id TEXT PRIMARY KEY,
+      meeting_id TEXT NOT NULL,
+      title TEXT NOT NULL,
+      description TEXT NOT NULL DEFAULT '',
+      category TEXT NOT NULL DEFAULT 'Operational',
+      priority TEXT NOT NULL DEFAULT 'Medium',
+      status TEXT NOT NULL DEFAULT 'pending' CHECK(status IN ('pending', 'accepted', 'rejected')),
+      created_decision_id TEXT,
+      FOREIGN KEY (meeting_id) REFERENCES meetings(id) ON DELETE CASCADE,
+      FOREIGN KEY (created_decision_id) REFERENCES executive_decisions(id) ON DELETE SET NULL
+    );
+
     CREATE INDEX IF NOT EXISTS idx_sessions_user ON sessions(user_id);
     CREATE INDEX IF NOT EXISTS idx_tasks_workspace ON tasks(workspace_id, priority);
     CREATE INDEX IF NOT EXISTS idx_team_workspace ON team_members(workspace_id, sort_order);
@@ -271,6 +347,12 @@ export function initSchema(): void {
     CREATE INDEX IF NOT EXISTS idx_task_deps_ws_succ ON task_dependencies(workspace_id, successor_task_id);
     CREATE INDEX IF NOT EXISTS idx_sim_scenarios_ws ON simulation_scenarios(workspace_id, updated_at DESC);
     CREATE INDEX IF NOT EXISTS idx_sim_snapshots_scen ON simulation_snapshots(scenario_id, created_at DESC);
+    CREATE INDEX IF NOT EXISTS idx_ai_conv_ws_user ON ai_conversations(workspace_id, user_id, updated_at DESC);
+    CREATE INDEX IF NOT EXISTS idx_ai_msg_conv ON ai_messages(conversation_id, created_at ASC);
+    CREATE INDEX IF NOT EXISTS idx_meetings_ws ON meetings(workspace_id, meeting_date DESC);
+    CREATE INDEX IF NOT EXISTS idx_meeting_parts ON meeting_participants(meeting_id);
+    CREATE INDEX IF NOT EXISTS idx_meeting_acts ON meeting_extracted_actions(meeting_id);
+    CREATE INDEX IF NOT EXISTS idx_meeting_decs ON meeting_extracted_decisions(meeting_id);
   `);
 
   const userCols = db.prepare('PRAGMA table_info(users)').all() as Array<{ name: string }>;

@@ -7,6 +7,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { X } from 'lucide-react';
 import { AbsenceCoverageCard } from './components/AbsenceCoverageCard';
 import { AccessAuditView } from './components/AccessAuditView';
+import { AskAiView } from './components/AskAiView';
+import { MeetingsView } from './components/MeetingsView';
 import { ActivityTimelineView } from './components/ActivityTimelineView';
 import { AdminOpsTriageCard, AdminRosterTaskCard } from './components/AdminOperationsCards';
 import { AiBriefingCard } from './components/AiBriefingCard';
@@ -686,6 +688,10 @@ export default function App() {
             onNotify={showNotice}
             onWorkspaceMutated={loadWorkspace}
           />
+        ) : activeView === 'ask-ai' ? (
+          <AskAiView currentUser={currentUser} onNotify={showNotice} onInspectTask={setInspectedTaskId} />
+        ) : activeView === 'meetings' ? (
+          <MeetingsView userRole={currentUser.role} />
         ) : (
           <>
             <Header

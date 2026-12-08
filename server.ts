@@ -49,6 +49,7 @@ import {
 } from './server/db.ts';
 import { registerPhase1Routes } from './server/phase1.ts';
 import { registerPhase2Routes } from './server/phase2.ts';
+import { registerPhase3Routes } from './server/phase3.ts';
 import {
   MAX_DOC_BYTES,
   MAX_DOCS_COUNT,
@@ -2112,6 +2113,7 @@ async function startServer(): Promise<void> {
 
   registerPhase1Routes(app);
   registerPhase2Routes(app);
+  registerPhase3Routes(app);
 
   app.use('/api', (_req: Request, res: Response) => {
     res.status(404).json({ error: 'API endpoint not found.' });
