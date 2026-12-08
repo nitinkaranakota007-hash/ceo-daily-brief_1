@@ -227,3 +227,166 @@ export interface FeedbackNotice {
   tone: 'info' | 'success' | 'error';
   message: string;
 }
+
+export type DependencyType = 'finish_to_start';
+
+export interface TaskDependency {
+  id: string;
+  predecessorTaskId: string;
+  successorTaskId: string;
+  dependencyType: DependencyType;
+  notes: string;
+  createdBy: string;
+  createdByRole: UserRole | 'system';
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface TaskDependencyState {
+  taskId: string;
+  isCompleted: boolean;
+  isBlocked: boolean;
+  directPredecessorIds: string[];
+  incompletePredecessorIds: string[];
+  overduePredecessorIds: string[];
+  directSuccessorIds: string[];
+  downstreamTaskIds: string[];
+  layer: number;
+}
+
+export interface ProjectRiskItem {
+  id: string;
+  riskType: 'blocked_task' | 'overdue_prerequisite' | 'downstream_cascade' | 'cluster_bottleneck';
+  severity: 'critical' | 'high' | 'medium';
+  title: string;
+  description: string;
+  primaryTaskId: string;
+  affectedTaskIds: string[];
+  ownerName: string;
+}
+
+export interface DependencyGraphSummary {
+  totalDependencies: number;
+  blockedTasksCount: number;
+  overduePrerequisitesCount: number;
+  downstreamAffectedCount: number;
+  multiBlockedClustersCount: number;
+  completedTasksCount: number;
+}
+
+export type SimulationScenarioType =
+  | 'employee_unavailability'
+  | 'task_reassignment'
+  | 'deadline_change'
+  | 'new_task'
+  | 'priority_change';
+
+export type SimulationScenarioStatus = 'draft' | 'applied';
+
+export interface SimulationParameters {
+  memberId?: string;
+  memberName?: string;
+  absenceDays?: number;
+  absenceStartDate?: string;
+  proposedReassignments?: Record<string, string>;
+  taskId?: string;
+  proposedOwner?: string;
+  proposedDue?: string;
+  newTaskTitle?: string;
+  estimatedHours?: number;
+  priority?: number;
+  deadline?: string;
+  dependsOnTaskId?: string;
+  proposedPriority?: number;
+}
+
+export interface SimulatedMemberDelta {
+  id: string;
+  name: string;
+  role: string;
+  department: string;
+  capacity: number;
+  beforeHours: number;
+  afterHours: number;
+  beforeUtilization: number;
+  afterUtilization: number;
+  deltaUtilization: number;
+  availableCapacityAfter: number;
+  beforeTasks: number;
+  afterTasks: number;
+  statusAfter: 'healthy' | 'near_cap' | 'overloaded' | 'unavailable';
+}
+
+export interface SimulatedAffectedTask {
+  taskId: string;
+  title: string;
+  impactType: 'reassigned' | 'unassigned_risk' | 'deadline_shifted' | 'new_task' | 'priority_shifted' | 'downstream_at_risk' | 'blocked';
+  currentOwner: string;
+  proposedOwner: string;
+  currentDue: string;
+  proposedDue: string;
+  currentPriority: number;
+  proposedPriority: number;
+  hours: number;
+  detail: string;
+}
+
+export interface SimulatedDependencyImpact {
+  taskId: string;
+  title: string;
+  prerequisiteTaskId: string;
+  prerequisiteTitle: string;
+  impactKind: 'blocked' | 'deadline_conflict' | 'cascade_delay' | 'priority_blocked';
+  severity: 'critical' | 'high' | 'medium';
+  detail: string;
+}
+
+export interface SimulatedAlternative {
+  label: string;
+  targetOwner?: string;
+  projectedUtilization?: number;
+  rationale: string;
+}
+
+export interface SimulationResultSnapshot {
+  scenarioType: SimulationScenarioType;
+  generatedAt: string;
+  baselineSummary: {
+    averageUtilization: number;
+    overloadedCount: number;
+    blockedCount: number;
+    overdueCount: number;
+    unassignedCount: number;
+  };
+  proposedSummary: {
+    averageUtilization: number;
+    overloadedCount: number;
+    blockedCount: number;
+    overdueCount: number;
+    unassignedCount: number;
+  };
+  memberDeltas: SimulatedMemberDelta[];
+  affectedTasks: SimulatedAffectedTask[];
+  dependencyImpacts: SimulatedDependencyImpact[];
+  deadlineConflicts: string[];
+  feasibilityWarning: string | null;
+  alternatives: SimulatedAlternative[];
+}
+
+export interface SimulationScenario {
+  id: string;
+  name: string;
+  description: string;
+  scenarioType: SimulationScenarioType;
+  status: SimulationScenarioStatus;
+  parameters: SimulationParameters;
+  result: SimulationResultSnapshot;
+  createdByName: string;
+  createdByEmail: string;
+  createdByRole: UserRole;
+  appliedAt: string | null;
+  appliedByEmail: string | null;
+  createdAt: string;
+  updatedAt: string;
+}
+

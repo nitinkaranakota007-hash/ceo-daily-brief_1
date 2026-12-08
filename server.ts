@@ -41,12 +41,14 @@ import {
   seedDemoWorkspaceIfMissing,
   seedOrMigrateWorkspace,
   seedPhase1IfMissing,
+  seedPhase2IfMissing,
   toPublicDocument,
   UPLOADS_DIR,
   upsertWorkspaceContent,
   writeAuditLog,
 } from './server/db.ts';
 import { registerPhase1Routes } from './server/phase1.ts';
+import { registerPhase2Routes } from './server/phase2.ts';
 import {
   MAX_DOC_BYTES,
   MAX_DOCS_COUNT,
@@ -318,6 +320,8 @@ async function startServer(): Promise<void> {
   seedDemoWorkspaceIfMissing();
   seedPhase1IfMissing(DEFAULT_WORKSPACE_ID);
   seedPhase1IfMissing(DEMO_WORKSPACE_ID);
+  seedPhase2IfMissing(DEFAULT_WORKSPACE_ID);
+  seedPhase2IfMissing(DEMO_WORKSPACE_ID);
   ensureDemoUsersSeeded();
 
   const app = express();
@@ -1184,12 +1188,22 @@ async function startServer(): Promise<void> {
         ? body.owner.trim().slice(0, 120) || 'Unassigned'
         : existing.owner;
 
+    const nextDue =
+      typeof body.due === 'string' && body.due.trim()
+        ? body.due.trim().slice(0, 40)
+        : existing.due;
+
+    const nextPriority =
+      typeof body.priority === 'number' && Number.isFinite(body.priority)
+        ? Math.max(1, Math.min(9999, Math.round(body.priority)))
+        : existing.priority;
+
     const now = new Date().toISOString();
     db.exec('BEGIN IMMEDIATE;');
     try {
       db.prepare(
-        `UPDATE tasks SET status = ?, owner = ?, updated_at = ? WHERE id = ? AND workspace_id = ?`,
-      ).run(nextStatus, nextOwner, now, taskId, workspaceId);
+        `UPDATE tasks SET status = ?, owner = ?, due = ?, priority = ?, updated_at = ? WHERE id = ? AND workspace_id = ?`,
+      ).run(nextStatus, nextOwner, nextDue, nextPriority, now, taskId, workspaceId);
       db.prepare('UPDATE workspaces SET updated_at = ? WHERE id = ?').run(now, workspaceId);
 
       if (nextOwner !== existing.owner) {
@@ -1258,6 +1272,10 @@ async function startServer(): Promise<void> {
           nextStatus,
           previousOwner: existing.owner,
           nextOwner,
+          previousDue: existing.due,
+          nextDue,
+          previousPriority: existing.priority,
+          nextPriority,
         },
       });
 
@@ -1273,6 +1291,8 @@ async function startServer(): Promise<void> {
       ...existing,
       status: nextStatus,
       owner: nextOwner,
+      due: nextDue,
+      priority: nextPriority,
     };
 
     res.json({ task: updatedTask });
@@ -2091,6 +2111,7 @@ async function startServer(): Promise<void> {
   });
 
   registerPhase1Routes(app);
+  registerPhase2Routes(app);
 
   app.use('/api', (_req: Request, res: Response) => {
     res.status(404).json({ error: 'API endpoint not found.' });

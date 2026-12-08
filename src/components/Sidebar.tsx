@@ -1,6 +1,8 @@
 import {
   Activity,
   FileText,
+  FlaskConical,
+  GitBranch,
   GitCommitHorizontal,
   LayoutDashboard,
   LogOut,
@@ -10,7 +12,13 @@ import {
 } from 'lucide-react';
 import type { AuthUser } from '../types/brief';
 
-export type CommandView = 'daily-brief' | 'decisions' | 'activity' | 'access-audit';
+export type CommandView =
+  | 'daily-brief'
+  | 'decisions'
+  | 'activity'
+  | 'dependencies'
+  | 'simulator'
+  | 'access-audit';
 
 interface SidebarProps {
   companyName: string;
@@ -140,6 +148,38 @@ export function Sidebar({
           >
             <Activity className="w-[16px] h-[16px] shrink-0" aria-hidden="true" />
             <span>Activity Timeline</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              onSelectView('dependencies');
+              onCloseMobile();
+            }}
+            className={`w-full flex items-center gap-[10px] px-[10px] py-[8px] rounded-[6px] font-label text-[13px] leading-[18px] font-semibold transition-colors duration-100 ${
+              activeView === 'dependencies'
+                ? 'bg-primary text-on-primary'
+                : 'text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface'
+            }`}
+          >
+            <GitBranch className="w-[16px] h-[16px] shrink-0" aria-hidden="true" />
+            <span>Project Dependencies</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              onSelectView('simulator');
+              onCloseMobile();
+            }}
+            className={`w-full flex items-center gap-[10px] px-[10px] py-[8px] rounded-[6px] font-label text-[13px] leading-[18px] font-semibold transition-colors duration-100 ${
+              activeView === 'simulator'
+                ? 'bg-primary text-on-primary'
+                : 'text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface'
+            }`}
+          >
+            <FlaskConical className="w-[16px] h-[16px] shrink-0" aria-hidden="true" />
+            <span>What-If Simulator</span>
           </button>
 
           <button

@@ -198,6 +198,62 @@ export function initSchema(): void {
       FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
     );
 
+    CREATE TABLE IF NOT EXISTS task_dependencies (
+      id TEXT PRIMARY KEY,
+      workspace_id TEXT NOT NULL,
+      predecessor_task_id TEXT NOT NULL,
+      successor_task_id TEXT NOT NULL,
+      dependency_type TEXT NOT NULL DEFAULT 'finish_to_start' CHECK(dependency_type IN ('finish_to_start')),
+      notes TEXT NOT NULL DEFAULT '',
+      created_by TEXT NOT NULL,
+      created_by_role TEXT NOT NULL CHECK(created_by_role IN ('ceo', 'admin', 'system')),
+      created_at TEXT NOT NULL,
+      updated_at TEXT NOT NULL,
+      FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE,
+      FOREIGN KEY (predecessor_task_id) REFERENCES tasks(id) ON DELETE CASCADE,
+      FOREIGN KEY (successor_task_id) REFERENCES tasks(id) ON DELETE CASCADE,
+      UNIQUE(workspace_id, predecessor_task_id, successor_task_id),
+      CHECK(predecessor_task_id <> successor_task_id)
+    );
+
+    CREATE TABLE IF NOT EXISTS simulation_scenarios (
+      id TEXT PRIMARY KEY,
+      workspace_id TEXT NOT NULL,
+      name TEXT NOT NULL,
+      description TEXT NOT NULL DEFAULT '',
+      scenario_type TEXT NOT NULL CHECK(scenario_type IN ('employee_unavailability', 'task_reassignment', 'deadline_change', 'new_task', 'priority_change')),
+      status TEXT NOT NULL DEFAULT 'draft' CHECK(status IN ('draft', 'applied')),
+      created_by_user_id TEXT,
+      created_by_name TEXT NOT NULL,
+      created_by_email TEXT NOT NULL,
+      created_by_role TEXT NOT NULL CHECK(created_by_role IN ('ceo', 'admin')),
+      applied_at TEXT,
+      applied_by_email TEXT,
+      created_at TEXT NOT NULL,
+      updated_at TEXT NOT NULL,
+      FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
+    );
+
+    CREATE TABLE IF NOT EXISTS simulation_parameters (
+      scenario_id TEXT PRIMARY KEY,
+      workspace_id TEXT NOT NULL,
+      params_json TEXT NOT NULL,
+      updated_at TEXT NOT NULL,
+      FOREIGN KEY (scenario_id) REFERENCES simulation_scenarios(id) ON DELETE CASCADE,
+      FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
+    );
+
+    CREATE TABLE IF NOT EXISTS simulation_snapshots (
+      id TEXT PRIMARY KEY,
+      scenario_id TEXT NOT NULL,
+      workspace_id TEXT NOT NULL,
+      baseline_summary_json TEXT NOT NULL,
+      simulated_result_json TEXT NOT NULL,
+      created_at TEXT NOT NULL,
+      FOREIGN KEY (scenario_id) REFERENCES simulation_scenarios(id) ON DELETE CASCADE,
+      FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
+    );
+
     CREATE INDEX IF NOT EXISTS idx_sessions_user ON sessions(user_id);
     CREATE INDEX IF NOT EXISTS idx_tasks_workspace ON tasks(workspace_id, priority);
     CREATE INDEX IF NOT EXISTS idx_team_workspace ON team_members(workspace_id, sort_order);
@@ -211,6 +267,10 @@ export function initSchema(): void {
     CREATE INDEX IF NOT EXISTS idx_activity_ws_type ON activity_events(workspace_id, activity_type);
     CREATE INDEX IF NOT EXISTS idx_activity_ws_member ON activity_events(workspace_id, related_member_name);
     CREATE INDEX IF NOT EXISTS idx_activity_ws_vis ON activity_events(workspace_id, visibility, created_at DESC);
+    CREATE INDEX IF NOT EXISTS idx_task_deps_ws_pred ON task_dependencies(workspace_id, predecessor_task_id);
+    CREATE INDEX IF NOT EXISTS idx_task_deps_ws_succ ON task_dependencies(workspace_id, successor_task_id);
+    CREATE INDEX IF NOT EXISTS idx_sim_scenarios_ws ON simulation_scenarios(workspace_id, updated_at DESC);
+    CREATE INDEX IF NOT EXISTS idx_sim_snapshots_scen ON simulation_snapshots(scenario_id, created_at DESC);
   `);
 
   const userCols = db.prepare('PRAGMA table_info(users)').all() as Array<{ name: string }>;
@@ -625,6 +685,85 @@ export function resetWorkspaceToSample(workspaceId: string = DEFAULT_WORKSPACE_I
     throw err;
   }
   seedPhase1IfMissing(workspaceId, true);
+  seedPhase2IfMissing(workspaceId, true);
+}
+
+export function seedPhase2IfMissing(workspaceId: string, forceReset: boolean = false): void {
+  const existingWs = db.prepare('SELECT id FROM workspaces WHERE id = ?').get(workspaceId) as
+    | { id: string }
+    | undefined;
+  if (!existingWs) return;
+
+  if (!forceReset) {
+    const row = db
+      .prepare('SELECT COUNT(*) as total FROM task_dependencies WHERE workspace_id = ?')
+      .get(workspaceId) as { total: number };
+    if (Number(row?.total ?? 0) > 0) {
+      return;
+    }
+  }
+
+  const taskRows = db
+    .prepare('SELECT id FROM tasks WHERE workspace_id = ?')
+    .all(workspaceId) as Array<{ id: string }>;
+  const existingTaskIds = new Set(taskRows.map((r) => r.id));
+
+  const isDemoWs = workspaceId === DEMO_WORKSPACE_ID;
+  const prefix = isDemoWs ? 'DEMO-' : '';
+  const now = new Date().toISOString();
+
+  const starterEdges = [
+    {
+      id: `${prefix}DEP-1`,
+      pred: `${prefix}TSK-112`,
+      succ: `${prefix}TSK-115`,
+      notes: 'Zero-downtime Postgres failover drill cannot execute until Checkout v3 latency hotfix finishes.',
+    },
+    {
+      id: `${prefix}DEP-2`,
+      pred: `${prefix}TSK-104`,
+      succ: `${prefix}TSK-121`,
+      notes: 'EU Vendor DPA legal sign-off depends on SOC2 Type II audit exception remediation.',
+    },
+    {
+      id: `${prefix}DEP-3`,
+      pred: `${prefix}TSK-124`,
+      succ: `${prefix}TSK-126`,
+      notes: 'SSO SAML migration rolls out after rate-limiter telemetry validation.',
+    },
+    {
+      id: `${prefix}DEP-4`,
+      pred: `${prefix}TSK-129`,
+      succ: `${prefix}TSK-131`,
+      notes: 'Onboarding checklist polish aligns with dark-mode token QA pass.',
+    },
+  ];
+
+  db.exec('BEGIN IMMEDIATE;');
+  try {
+    if (forceReset) {
+      db.prepare('DELETE FROM task_dependencies WHERE workspace_id = ?').run(workspaceId);
+      db.prepare('DELETE FROM simulation_scenarios WHERE workspace_id = ?').run(workspaceId);
+    }
+
+    const insertDep = db.prepare(
+      `INSERT OR IGNORE INTO task_dependencies (
+        id, workspace_id, predecessor_task_id, successor_task_id, dependency_type,
+        notes, created_by, created_by_role, created_at, updated_at
+      ) VALUES (?, ?, ?, ?, 'finish_to_start', ?, 'system@vektor.local', 'system', ?, ?)`,
+    );
+
+    for (const edge of starterEdges) {
+      if (existingTaskIds.has(edge.pred) && existingTaskIds.has(edge.succ)) {
+        insertDep.run(edge.id, workspaceId, edge.pred, edge.succ, edge.notes, now, now);
+      }
+    }
+
+    db.exec('COMMIT;');
+  } catch (err) {
+    db.exec('ROLLBACK;');
+    throw err;
+  }
 }
 
 export function seedPhase1IfMissing(workspaceId: string, forceReset: boolean = false): void {

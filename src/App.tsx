@@ -13,10 +13,12 @@ import { AiBriefingCard } from './components/AiBriefingCard';
 import { ApprovalsCard } from './components/ApprovalsCard';
 import { AuthGate } from './components/AuthGate';
 import { DecisionRegisterView } from './components/DecisionRegisterView';
+import { DependenciesView } from './components/DependenciesView';
 import { DocumentsModal } from './components/DocumentsModal';
 import { Header } from './components/Header';
 import { OverdueRiskCard } from './components/OverdueRiskCard';
 import { Sidebar, type CommandView } from './components/Sidebar';
+import { SimulatorView } from './components/SimulatorView';
 import { TaskInspectorModal } from './components/TaskInspectorModal';
 import { TopActionsCard } from './components/TopActionsCard';
 import { WorkloadTableCard } from './components/WorkloadTableCard';
@@ -95,6 +97,7 @@ export default function App() {
   const [isGeneratingBrief, setIsGeneratingBrief] = useState<boolean>(false);
   const [briefingError, setBriefingError] = useState<string | null>(null);
   const [notice, setNotice] = useState<FeedbackNotice | null>(null);
+  const [tasksRevision, setTasksRevision] = useState<number>(0);
 
   const absentSelectRef = useRef<HTMLSelectElement | null>(null);
   const dateLabel = useMemo(() => formatTodayLabel(), []);
@@ -457,6 +460,7 @@ export default function App() {
         throw new Error(data.error || 'Failed to reassign task.');
       }
       setTasks((prev) => prev.map((t) => (t.id === taskId ? data.task! : t)));
+      setTasksRevision((r) => r + 1);
     } catch (err) {
       showNotice('error', err instanceof Error ? err.message : 'Failed to reassign task.');
     }
@@ -474,6 +478,7 @@ export default function App() {
         throw new Error(data.error || 'Failed to update task status.');
       }
       setTasks((prev) => prev.map((t) => (t.id === taskId ? data.task! : t)));
+      setTasksRevision((r) => r + 1);
     } catch (err) {
       showNotice('error', err instanceof Error ? err.message : 'Failed to update task status.');
     }
@@ -665,6 +670,22 @@ export default function App() {
           />
         ) : activeView === 'activity' ? (
           <ActivityTimelineView currentUser={currentUser} team={team} />
+        ) : activeView === 'dependencies' ? (
+          <DependenciesView
+            currentUser={currentUser}
+            syncRevision={tasksRevision}
+            onNotify={showNotice}
+            onTaskMutated={loadWorkspace}
+            onInspectTask={setInspectedTaskId}
+          />
+        ) : activeView === 'simulator' ? (
+          <SimulatorView
+            currentUser={currentUser}
+            team={team}
+            tasks={tasks}
+            onNotify={showNotice}
+            onWorkspaceMutated={loadWorkspace}
+          />
         ) : (
           <>
             <Header
