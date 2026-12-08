@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #ADC6FF;
+  --color-on-primary: #002E6A;
+  --color-primary-container: #4D8EFF;
+  --color-on-primary-container: #001C46;
+
+  --color-secondary: #FFCA45;
+  --color-on-secondary: #3F2E00;
+  --color-secondary-container: #5A4300;
+  --color-on-secondary-container: #FFDF9A;
+
+  --color-tertiary: #FFB786;
+  --color-on-tertiary: #502400;
+
+  --color-error: #FFB4AB;
+  --color-on-error: #690005;
+  --color-error-container: #93000A;
+  --color-on-error-container: #FFDAD6;
+
+  --color-success: #6EE7B7;
+  --color-on-success: #022C22;
+  --color-success-container: #064E3B;
+  --color-on-success-container: #D1FAE5;
+
+  --color-background: #111319;
+  --color-on-background: #E2E2EA;
+  --color-surface: #111319;
+  --color-surface-dim: #0C0E14;
+  --color-surface-bright: #373940;
+  --color-surface-container-lowest: #0C0E14;
+  --color-surface-container-low: #191B22;
+  --color-surface-container: #1D1F26;
+  --color-surface-container-high: #282A30;
+  --color-surface-container-highest: #33343B;
+  --color-on-surface: #E2E2EA;
+  --color-on-surface-variant: #C2C6D6;
+  --color-outline: #8C909F;
+  --color-outline-variant: #2E3037;
+  --color-inverse-surface: #E2E2EA;
+  --color-inverse-on-surface: #191B22;
+
+  --font-display: "Outfit", sans-serif;
+  --font-headline: "Outfit", sans-serif;
+  --font-title: "Outfit", sans-serif;
+  --font-body: "Public Sans", sans-serif;
+  --font-label: "Public Sans", sans-serif;
+  --font-mono: "Fira Code", monospace;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    font-family: "Public Sans", sans-serif;
+    background-color: #111319;
+    color: #E2E2EA;
+  }
+
+  button:not(:disabled),
+  select:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

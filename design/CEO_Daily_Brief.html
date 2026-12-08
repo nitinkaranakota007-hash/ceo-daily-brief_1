@@ -1,0 +1,799 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CEO Daily Brief</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="714e325b3a727cf3===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#ADC6FF',
+        'on-primary': '#002E6A',
+        'primary-container': '#4D8EFF',
+        'on-primary-container': '#001C46',
+        'secondary': '#FFCA45',
+        'on-secondary': '#3F2E00',
+        'secondary-container': '#5A4300',
+        'on-secondary-container': '#FFDF9A',
+        'tertiary': '#FFB786',
+        'on-tertiary': '#502400',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'success': '#6EE7B7',
+        'on-success': '#022C22',
+        'success-container': '#064E3B',
+        'on-success-container': '#D1FAE5',
+        'background': '#111319',
+        'on-background': '#E2E2EA',
+        'surface': '#111319',
+        'surface-dim': '#0C0E14',
+        'surface-bright': '#373940',
+        'surface-container-lowest': '#0C0E14',
+        'surface-container-low': '#191B22',
+        'surface-container': '#1D1F26',
+        'surface-container-high': '#282A30',
+        'surface-container-highest': '#33343B',
+        'on-surface': '#E2E2EA',
+        'on-surface-variant': '#C2C6D6',
+        'outline': '#8C909F',
+        'outline-variant': '#2E3037',
+        'inverse-surface': '#E2E2EA',
+        'inverse-on-surface': '#191B22',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Outfit"', 'sans-serif'],
+        'headline': ['"Outfit"', 'sans-serif'],
+        'title': ['"Outfit"', 'sans-serif'],
+        'body': ['"Public Sans"', 'sans-serif'],
+        'label': ['"Public Sans"', 'sans-serif'],
+        'mono': ['"Fira Code"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@500&amp;family=Outfit:wght@600&amp;family=Public+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen w-full max-w-[1440px] mx-auto px-page-margin py-gutter-xl flex flex-col gap-gutter-xl">
+
+    <!-- Top Command Header -->
+    <header class="flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-lg border-b border-outline-variant pb-gutter-lg">
+      <div class="flex flex-col gap-gutter-xs">
+        <div class="flex items-center gap-gutter-md">
+          <h1 class="font-headline text-headline-lg text-on-surface">CEO Daily Brief</h1>
+          <span id="company-badge" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-surface-container-high text-on-surface-variant border border-outline-variant font-mono tabular-nums">
+            <span data-design-text-token="mono-sm" id="company-name-label" class="text-mono-sm">Vektor Systems</span>
+          </span>
+        </div>
+        <div class="flex flex-wrap items-center gap-gutter-md text-on-surface-variant">
+          <span class="font-mono text-mono-sm tabular-nums text-outline">Mon, Dec 07, 2026</span>
+          <span class="text-outline-variant" aria-hidden="true">|</span>
+          <span id="data-status-text" class="text-body-sm text-on-surface-variant">7 team members · 12 active tasks · 4 approvals waiting</span>
+        </div>
+      </div>
+
+      <!-- CSV Uploads & Sample Company Controls -->
+      <div class="flex flex-wrap items-center gap-gutter-sm">
+        <input id="team-csv-input" type="file" accept=".csv,text/csv" class="hidden" aria-label="Upload team CSV file">
+        <input id="tasks-csv-input" type="file" accept=".csv,text/csv" class="hidden" aria-label="Upload tasks CSV file">
+
+        <button id="btn-upload-team" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-surface-container-high text-on-surface border border-outline-variant font-label text-label-lg hover:bg-surface-bright focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">group_add</span>
+          <span data-design-text-token="label-lg">Upload team CSV</span>
+        </button>
+
+        <button id="btn-upload-tasks" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-surface-container-high text-on-surface border border-outline-variant font-label text-label-lg hover:bg-surface-bright focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">upload_file</span>
+          <span data-design-text-token="label-lg">Upload tasks CSV</span>
+        </button>
+
+        <button id="btn-load-sample" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container hover:text-on-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">bolt</span>
+          <span data-design-text-token="label-lg">Load sample company</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Split Workbench Grid -->
+    <main class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+      <!-- TOP ROW: 3-Column Bento (Top 3 Actions, Approvals Waiting, Overdue and At Risk) -->
+
+      <!-- 1. Top 3 actions today -->
+      <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" aria-labelledby="heading-top-actions" class="lg:col-span-4 bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md h-full">
+        <header class="flex items-center justify-between gap-gutter-sm border-b border-outline-variant pb-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">target</span>
+            <h2 id="heading-top-actions" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Top 3 actions today</h2>
+          </div>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-outline tabular-nums">Priority</span>
+        </header>
+
+        <div id="top-actions-list" class="flex flex-col gap-gutter-md">
+          <!-- Populated dynamically -->
+        </div>
+      </section>
+
+      <!-- 2. Approvals waiting -->
+      <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" aria-labelledby="heading-approvals" class="lg:col-span-4 bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md h-full">
+        <header class="flex items-center justify-between gap-gutter-sm border-b border-outline-variant pb-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-md text-secondary" aria-hidden="true">verified_user</span>
+            <h2 id="heading-approvals" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Approvals waiting</h2>
+          </div>
+          <span id="approvals-count-badge" data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center justify-center px-gutter-sm py-gutter-xs rounded-sm bg-secondary-container text-on-secondary-container font-mono tabular-nums">
+            <span data-design-text-token="mono-sm" class="text-mono-sm">4</span>
+          </span>
+        </header>
+
+        <ul id="approvals-list" class="flex flex-col gap-gutter-sm">
+          <!-- Populated dynamically -->
+        </ul>
+      </section>
+
+      <!-- 3. Overdue and at risk -->
+      <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" aria-labelledby="heading-overdue" class="lg:col-span-4 bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md h-full">
+        <header class="flex items-center justify-between gap-gutter-sm border-b border-outline-variant pb-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-md text-error" aria-hidden="true">warning</span>
+            <h2 id="heading-overdue" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Overdue and at risk</h2>
+          </div>
+          <span id="overdue-count-badge" data-component-id="badge-error" data-component-type="badge" data-component-variant="error" role="status" class="inline-flex items-center justify-center px-gutter-sm py-gutter-xs rounded-sm bg-error-container text-on-error-container font-mono tabular-nums">
+            <span data-design-text-token="mono-sm" class="text-mono-sm">4</span>
+          </span>
+        </header>
+
+        <ul id="overdue-list" class="flex flex-col gap-gutter-sm">
+          <!-- Populated dynamically -->
+        </ul>
+      </section>
+
+      <!-- BOTTOM ROW: 2-Column Split (Workload Table 8-col + Who is Absent? 4-col) -->
+
+      <!-- 4. Workload table per person -->
+      <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" aria-labelledby="heading-workload" class="lg:col-span-8 bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+        <header class="flex flex-wrap items-center justify-between gap-gutter-sm border-b border-outline-variant pb-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">bar_chart</span>
+            <h2 id="heading-workload" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Workload per person</h2>
+          </div>
+          <span id="workload-summary-label" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-outline tabular-nums">Avg load: 81%</span>
+        </header>
+
+        <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full overflow-x-auto bg-surface-container-low border border-outline-variant rounded-md">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-outline-variant bg-surface-container-lowest">
+                <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-sm uppercase text-outline">
+                  <span data-design-text-token="label-sm">Team Member</span>
+                </th>
+                <th scope="col" class="px-gutter-md py-gutter-md font-label text-label-sm uppercase text-outline text-right">
+                  <span data-design-text-token="label-sm">Tasks</span>
+                </th>
+                <th scope="col" class="px-gutter-md py-gutter-md font-label text-label-sm uppercase text-outline text-right">
+                  <span data-design-text-token="label-sm">Hours</span>
+                </th>
+                <th scope="col" class="px-gutter-md py-gutter-md font-label text-label-sm uppercase text-outline">
+                  <span data-design-text-token="label-sm">Utilization</span>
+                </th>
+                <th scope="col" class="px-gutter-md py-gutter-md font-label text-label-sm uppercase text-outline text-right">
+                  <span data-design-text-token="label-sm">Overdue</span>
+                </th>
+                <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-sm uppercase text-outline text-right">
+                  <span data-design-text-token="label-sm">Status</span>
+                </th>
+              </tr>
+            </thead>
+            <tbody id="workload-table-body" class="divide-y divide-outline-variant">
+              <!-- Populated dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 5. Who is absent? dropdown with reassignment suggestions -->
+      <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" aria-labelledby="heading-absent" class="lg:col-span-4 bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+        <header class="flex items-center justify-between gap-gutter-sm border-b border-outline-variant pb-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-md text-tertiary" aria-hidden="true">person_off</span>
+            <h2 id="heading-absent" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Who is absent?</h2>
+          </div>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-outline">Coverage</span>
+        </header>
+
+        <label data-component-id="select-native" data-component-type="select" data-component-variant="native" class="flex flex-col gap-gutter-xs w-full">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant">Select absent team member</span>
+          <select id="absent-select" class="w-full rounded bg-surface-container-lowest text-on-surface border border-outline-variant px-gutter-md py-gutter-sm font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary">
+            <!-- Populated dynamically -->
+          </select>
+        </label>
+
+        <div id="reassignment-container" class="flex flex-col gap-gutter-sm">
+          <!-- Populated dynamically -->
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const SAMPLE_COMPANY = {
+        name: 'Vektor Systems',
+        team: [
+          { id: 'elena', name: 'Elena Vance', role: 'VP Engineering', department: 'Engineering', capacity: 40 },
+          { id: 'marcus', name: 'Marcus Chen', role: 'Staff Backend', department: 'Engineering', capacity: 40 },
+          { id: 'priya', name: 'Priya Nair', role: 'Product Lead', department: 'Product', capacity: 40 },
+          { id: 'david', name: 'David Kowalski', role: 'Security Lead', department: 'Security', capacity: 40 },
+          { id: 'sofia', name: 'Sofia Morales', role: 'Head of Finance', department: 'Finance', capacity: 40 },
+          { id: 'liam', name: 'Liam O\'Connor', role: 'Frontend Eng', department: 'Engineering', capacity: 40 },
+          { id: 'hana', name: 'Hana Takahashi', role: 'Ops Manager', department: 'Operations', capacity: 40 }
+        ],
+        tasks: [
+          { id: 'TSK-104', title: 'SOC2 Type II audit exception sign-off', owner: 'David Kowalski', due: 'Dec 05', hours: 10, status: 'overdue', risk: '2d overdue · Blocks enterprise close', approval: true, approvalImpact: 'Enterprise deal ($180k ARR)', priority: 1 },
+          { id: 'TSK-108', title: 'Q4 AWS reserved instance renewal', owner: 'Sofia Morales', due: 'Dec 06', hours: 8, status: 'overdue', risk: '1d overdue · Auto-renews at +18% rate', approval: true, approvalImpact: '$42,000/yr spend', priority: 2 },
+          { id: 'TSK-112', title: 'Checkout v3 latency regression hotfix', owner: 'Elena Vance', due: 'Dec 07', hours: 16, status: 'at-risk', risk: 'Due today · Owner at 110% load', approval: false, approvalImpact: '', priority: 3 },
+          { id: 'TSK-115', title: 'Zero-downtime Postgres 16 failover drill', owner: 'Elena Vance', due: 'Dec 08', hours: 14, status: 'at-risk', risk: 'Depends on checkout hotfix', approval: false, approvalImpact: '', priority: 4 },
+          { id: 'TSK-118', title: 'Approve Staff ML Engineer offer letter', owner: 'Elena Vance', due: 'Dec 07', hours: 4, status: 'pending', risk: 'Candidate deadline tomorrow', approval: true, approvalImpact: '$215k base + equity', priority: 5 },
+          { id: 'TSK-119', title: 'Q1 Product roadmap deck for board', owner: 'Priya Nair', due: 'Dec 09', hours: 18, status: 'on-track', risk: '', approval: false, approvalImpact: '', priority: 6 },
+          { id: 'TSK-121', title: 'Vendor DPA legal review (Northstar)', owner: 'Sofia Morales', due: 'Dec 08', hours: 6, status: 'pending', risk: 'Waiting CEO countersign', approval: true, approvalImpact: 'Required for EU launch', priority: 7 },
+          { id: 'TSK-124', title: 'API rate-limiter telemetry dashboard', owner: 'Marcus Chen', due: 'Dec 10', hours: 14, status: 'on-track', risk: '', approval: false, approvalImpact: '', priority: 8 },
+          { id: 'TSK-126', title: 'SSO SAML metadata migration', owner: 'Marcus Chen', due: 'Dec 11', hours: 10, status: 'on-track', risk: '', approval: false, approvalImpact: '', priority: 9 },
+          { id: 'TSK-129', title: 'Design system dark-mode token QA', owner: 'Liam O\'Connor', due: 'Dec 10', hours: 12, status: 'on-track', risk: '', approval: false, approvalImpact: '', priority: 10 },
+          { id: 'TSK-131', title: 'Onboarding checklist flow polish', owner: 'Liam O\'Connor', due: 'Dec 12', hours: 10, status: 'on-track', risk: '', approval: false, approvalImpact: '', priority: 11 },
+          { id: 'TSK-133', title: 'Q4 office lease renewal review', owner: 'Hana Takahashi', due: 'Dec 14', hours: 14, status: 'on-track', risk: '', approval: false, approvalImpact: '', priority: 12 }
+        ]
+      };
+
+      let state = {
+        companyName: SAMPLE_COMPANY.name,
+        team: [],
+        tasks: [],
+        absentMemberName: 'Elena Vance',
+        approvedIds: new Set(),
+        heldIds: new Set()
+      };
+
+      function cloneSample() {
+        state.companyName = SAMPLE_COMPANY.name;
+        state.team = SAMPLE_COMPANY.team.map(m => ({ ...m }));
+        state.tasks = SAMPLE_COMPANY.tasks.map(t => ({ ...t }));
+        state.absentMemberName = 'Elena Vance';
+        state.approvedIds = new Set();
+        state.heldIds = new Set();
+        renderAll();
+      }
+
+      function computeWorkload() {
+        const map = new Map();
+        state.team.forEach(member => {
+          map.set(member.name, {
+            ...member,
+            activeTasks: 0,
+            assignedHours: 0,
+            overdueCount: 0,
+            utilization: 0
+          });
+        });
+
+        state.tasks.forEach(task => {
+          if (state.approvedIds.has(task.id) && task.approval && task.hours <= 6) {
+            // Approved lightweight sign-offs no longer block active hours
+            return;
+          }
+          const entry = map.get(task.owner);
+          if (entry) {
+            entry.activeTasks += 1;
+            entry.assignedHours += Number(task.hours) || 0;
+            if (task.status === 'overdue') {
+              entry.overdueCount += 1;
+            }
+          }
+        });
+
+        map.forEach(entry => {
+          const cap = Number(entry.capacity) || 40;
+          entry.utilization = Math.round((entry.assignedHours / cap) * 100);
+        });
+
+        return Array.from(map.values());
+      }
+
+      function renderHeaderSummary(workloads) {
+        const pendingApprovals = state.tasks.filter(t => t.approval && !state.approvedIds.has(t.id) && !state.heldIds.has(t.id)).length;
+        document.getElementById('company-name-label').textContent = state.companyName;
+        document.getElementById('data-status-text').textContent =
+          `${state.team.length} team members · ${state.tasks.length} active tasks · ${pendingApprovals} approvals waiting`;
+
+        const avgUtil = workloads.length
+          ? Math.round(workloads.reduce((sum, w) => sum + w.utilization, 0) / workloads.length)
+          : 0;
+        document.getElementById('workload-summary-label').textContent = `Avg load: ${avgUtil}%`;
+      }
+
+      function renderTopActions(workloads) {
+        const container = document.getElementById('top-actions-list');
+        const overdueTasks = state.tasks.filter(t => t.status === 'overdue' && !state.approvedIds.has(t.id));
+        const overloaded = workloads.filter(w => w.utilization >= 100).sort((a, b) => b.utilization - a.utilization);
+
+        const actions = [];
+
+        if (overdueTasks[0]) {
+          actions.push({
+            tag: 'Unblock overdue',
+            title: overdueTasks[0].title,
+            meta: `${overdueTasks[0].owner} · ${overdueTasks[0].risk || overdueTasks[0].due}`,
+            cta: overdueTasks[0].approval ? 'Approve now' : 'Inspect',
+            taskId: overdueTasks[0].id,
+            type: overdueTasks[0].approval ? 'approve' : 'focus'
+          });
+        }
+
+        if (overdueTasks[1]) {
+          actions.push({
+            tag: 'Prevent cost spike',
+            title: overdueTasks[1].title,
+            meta: `${overdueTasks[1].owner} · ${overdueTasks[1].risk || overdueTasks[1].due}`,
+            cta: overdueTasks[1].approval ? 'Approve now' : 'Escalate',
+            taskId: overdueTasks[1].id,
+            type: overdueTasks[1].approval ? 'approve' : 'focus'
+          });
+        }
+
+        if (overloaded[0]) {
+          actions.push({
+            tag: 'Rebalance load',
+            title: `Offload 14h from ${overloaded[0].name}`,
+            meta: `Currently at ${overloaded[0].utilization}% (${overloaded[0].assignedHours}h / ${overloaded[0].capacity}h)`,
+            cta: 'Show coverage',
+            memberName: overloaded[0].name,
+            type: 'coverage'
+          });
+        } else {
+          const atRisk = state.tasks.find(t => t.status === 'at-risk');
+          if (atRisk) {
+            actions.push({
+              tag: 'Mitigate risk',
+              title: atRisk.title,
+              meta: `${atRisk.owner} · ${atRisk.risk || 'Due today'}`,
+              cta: 'Review',
+              taskId: atRisk.id,
+              type: 'focus'
+            });
+          }
+        }
+
+        if (actions.length === 0) {
+          container.innerHTML = `<p class="text-body-sm text-on-surface-variant py-gutter-md">All urgent actions cleared for today.</p>`;
+          return;
+        }
+
+        container.innerHTML = actions.slice(0, 3).map(act => `
+          <div class="bg-surface-container-low border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-sm uppercase text-primary">${escapeHtml(act.tag)}</span>
+              <button
+                type="button"
+                data-action-type="${act.type}"
+                data-task-id="${act.taskId || ''}"
+                data-member-name="${act.memberName || ''}"
+                class="top-action-btn px-gutter-sm py-gutter-xs rounded bg-surface-container-high text-on-surface border border-outline-variant font-label text-label-sm hover:bg-primary hover:text-on-primary hover:border-primary transition-colors duration-state-change"
+              >
+                ${escapeHtml(act.cta)}
+              </button>
+            </div>
+            <p class="font-title text-title-md text-on-surface text-pretty">${escapeHtml(act.title)}</p>
+            <p class="text-body-sm text-on-surface-variant">${escapeHtml(act.meta)}</p>
+          </div>
+        `).join('');
+
+        container.querySelectorAll('.top-action-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const type = btn.getAttribute('data-action-type');
+            const taskId = btn.getAttribute('data-task-id');
+            const memberName = btn.getAttribute('data-member-name');
+            if (type === 'approve' && taskId) {
+              state.approvedIds.add(taskId);
+              renderAll();
+            } else if (type === 'coverage' && memberName) {
+              state.absentMemberName = memberName;
+              renderAll();
+              document.getElementById('absent-select').focus();
+            }
+          });
+        });
+      }
+
+      function renderApprovals() {
+        const list = document.getElementById('approvals-list');
+        const approvals = state.tasks.filter(t => t.approval);
+        const pendingCount = approvals.filter(t => !state.approvedIds.has(t.id) && !state.heldIds.has(t.id)).length;
+        document.querySelector('#approvals-count-badge span').textContent = String(pendingCount);
+
+        if (approvals.length === 0) {
+          list.innerHTML = `<li class="text-body-sm text-on-surface-variant py-gutter-md">No approvals waiting.</li>`;
+          return;
+        }
+
+        list.innerHTML = approvals.map(item => {
+          const isApproved = state.approvedIds.has(item.id);
+          const isHeld = state.heldIds.has(item.id);
+          return `
+            <li class="bg-surface-container-low border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+              <div class="flex items-start justify-between gap-gutter-sm">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-title text-title-md text-on-surface">${escapeHtml(item.title)}</span>
+                  <span class="text-body-sm text-on-surface-variant">${escapeHtml(item.owner)} · ${escapeHtml(item.approvalImpact || 'Executive sign-off')}</span>
+                </div>
+                <span class="font-mono text-mono-sm text-outline tabular-nums shrink-0">${escapeHtml(item.due)}</span>
+              </div>
+              <div class="flex items-center justify-between gap-gutter-sm pt-gutter-xs border-t border-outline-variant">
+                ${isApproved
+                  ? `<span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-success-container text-on-success-container font-label text-label-sm">Approved</span>`
+                  : isHeld
+                  ? `<span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-secondary-container text-on-secondary-container font-label text-label-sm">On hold</span>`
+                  : `<span class="font-mono text-mono-sm text-secondary">Awaiting sign-off</span>`
+                }
+                <div class="flex items-center gap-gutter-xs">
+                  ${!isApproved ? `
+                    <button type="button" data-approve-id="${item.id}" class="approve-btn px-gutter-sm py-gutter-xs rounded bg-primary text-on-primary font-label text-label-sm hover:bg-primary-container transition-colors duration-state-change">
+                      Approve
+                    </button>
+                  ` : ''}
+                  ${!isHeld && !isApproved ? `
+                    <button type="button" data-hold-id="${item.id}" class="hold-btn px-gutter-sm py-gutter-xs rounded bg-surface-container-high text-on-surface-variant border border-outline-variant font-label text-label-sm hover:text-on-surface transition-colors duration-state-change">
+                      Hold
+                    </button>
+                  ` : ''}
+                </div>
+              </div>
+            </li>
+          `;
+        }).join('');
+
+        list.querySelectorAll('.approve-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.approvedIds.add(btn.getAttribute('data-approve-id'));
+            state.heldIds.delete(btn.getAttribute('data-approve-id'));
+            renderAll();
+          });
+        });
+        list.querySelectorAll('.hold-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.heldIds.add(btn.getAttribute('data-hold-id'));
+            renderAll();
+          });
+        });
+      }
+
+      function renderOverdueAndRisk() {
+        const list = document.getElementById('overdue-list');
+        const flagged = state.tasks.filter(t => (t.status === 'overdue' || t.status === 'at-risk') && !state.approvedIds.has(t.id));
+        document.querySelector('#overdue-count-badge span').textContent = String(flagged.length);
+
+        if (flagged.length === 0) {
+          list.innerHTML = `<li class="text-body-sm text-on-surface-variant py-gutter-md">No overdue or at-risk items.</li>`;
+          return;
+        }
+
+        list.innerHTML = flagged.map(item => {
+          const isOverdue = item.status === 'overdue';
+          const badgeClass = isOverdue
+            ? 'bg-error-container text-on-error-container'
+            : 'bg-secondary-container text-on-secondary-container';
+          const badgeText = isOverdue ? 'Overdue' : 'At risk';
+          return `
+            <li class="bg-surface-container-low border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+              <div class="flex items-start justify-between gap-gutter-sm">
+                <span class="font-title text-title-md text-on-surface">${escapeHtml(item.title)}</span>
+                <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm ${badgeClass} font-label text-label-sm shrink-0">${badgeText}</span>
+              </div>
+              <div class="flex items-center justify-between gap-gutter-sm text-body-sm text-on-surface-variant">
+                <span>${escapeHtml(item.owner)}</span>
+                <span class="font-mono text-mono-sm text-outline tabular-nums">${escapeHtml(item.due)}</span>
+              </div>
+              ${item.risk ? `<p class="text-body-sm text-outline">${escapeHtml(item.risk)}</p>` : ''}
+            </li>
+          `;
+        }).join('');
+      }
+
+      function renderWorkloadTable(workloads) {
+        const tbody = document.getElementById('workload-table-body');
+        tbody.innerHTML = workloads.map(person => {
+          const isAbsent = person.name === state.absentMemberName;
+          let statusBadge = `<span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-success-container text-on-success-container font-label text-label-sm">Healthy</span>`;
+          let barColor = 'bg-primary';
+          let utilColor = 'text-on-surface';
+
+          if (isAbsent) {
+            statusBadge = `<span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-surface-container-highest text-tertiary border border-outline-variant font-label text-label-sm">Absent</span>`;
+            barColor = 'bg-tertiary';
+          } else if (person.utilization >= 100) {
+            statusBadge = `<span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-error-container text-on-error-container font-label text-label-sm">Overloaded</span>`;
+            barColor = 'bg-error';
+            utilColor = 'text-error';
+          } else if (person.utilization >= 85) {
+            statusBadge = `<span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-secondary-container text-on-secondary-container font-label text-label-sm">Near cap</span>`;
+            barColor = 'bg-secondary';
+            utilColor = 'text-secondary';
+          }
+
+          const barWidth = Math.min(person.utilization, 100);
+          return `
+            <tr class="hover:bg-surface-container-high transition-colors duration-state-change">
+              <td class="px-gutter-lg py-gutter-md">
+                <div class="flex flex-col">
+                  <span data-design-text-token="body-md" class="text-body-md text-on-surface font-semibold">${escapeHtml(person.name)}</span>
+                  <span data-design-text-token="body-sm" class="text-body-sm text-outline">${escapeHtml(person.role)}</span>
+                </div>
+              </td>
+              <td class="px-gutter-md py-gutter-md text-right">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">${person.activeTasks}</span>
+              </td>
+              <td class="px-gutter-md py-gutter-md text-right">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-variant tabular-nums">${person.assignedHours}h / ${person.capacity}h</span>
+              </td>
+              <td class="px-gutter-md py-gutter-md">
+                <div class="flex items-center gap-gutter-sm min-w-[120px]">
+                  <div class="flex-1 h-2 rounded-full bg-surface-container-highest overflow-hidden">
+                    <div class="h-full rounded-full ${barColor}" style="width: ${barWidth}%"></div>
+                  </div>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm ${utilColor} tabular-nums w-10 text-right">${person.utilization}%</span>
+                </div>
+              </td>
+              <td class="px-gutter-md py-gutter-md text-right">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md ${person.overdueCount > 0 ? 'text-error' : 'text-outline'} tabular-nums">${person.overdueCount}</span>
+              </td>
+              <td class="px-gutter-lg py-gutter-md text-right">
+                ${statusBadge}
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      function renderAbsencePanel(workloads) {
+        const select = document.getElementById('absent-select');
+        const container = document.getElementById('reassignment-container');
+
+        select.innerHTML = `<option value="">None (full team present)</option>` +
+          state.team.map(m => `
+            <option value="${escapeHtml(m.name)}" ${m.name === state.absentMemberName ? 'selected' : ''}>
+              ${escapeHtml(m.name)} (${escapeHtml(m.role)})
+            </option>
+          `).join('');
+
+        if (!state.absentMemberName) {
+          container.innerHTML = `
+            <div class="bg-surface-container-low border border-outline-variant rounded-md p-gutter-md text-body-sm text-on-surface-variant">
+              Select a team member above to generate workload-aware reassignment suggestions for their active tasks.
+            </div>
+          `;
+          return;
+        }
+
+        const absentTasks = state.tasks.filter(t => t.owner === state.absentMemberName && !state.approvedIds.has(t.id));
+        if (absentTasks.length === 0) {
+          container.innerHTML = `
+            <div class="bg-surface-container-low border border-outline-variant rounded-md p-gutter-md text-body-sm text-on-surface-variant">
+              ${escapeHtml(state.absentMemberName)} has no active tasks requiring reassignment today.
+            </div>
+          `;
+          return;
+        }
+
+        const absentPerson = state.team.find(m => m.name === state.absentMemberName);
+        const candidates = workloads
+          .filter(w => w.name !== state.absentMemberName)
+          .sort((a, b) => {
+            const aDeptMatch = absentPerson && a.department === absentPerson.department ? -15 : 0;
+            const bDeptMatch = absentPerson && b.department === absentPerson.department ? -15 : 0;
+            return (a.utilization + aDeptMatch) - (b.utilization + bDeptMatch);
+          });
+
+        container.innerHTML = absentTasks.map((task, idx) => {
+          const target = candidates[idx % candidates.length];
+          if (!target) return '';
+          const newHours = target.assignedHours + (Number(task.hours) || 0);
+          const newUtil = Math.round((newHours / (Number(target.capacity) || 40)) * 100);
+          return `
+            <div class="bg-surface-container-low border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+              <div class="flex items-start justify-between gap-gutter-sm">
+                <span class="font-title text-title-md text-on-surface">${escapeHtml(task.title)}</span>
+                <span class="font-mono text-mono-sm text-outline tabular-nums shrink-0">${task.hours}h</span>
+              </div>
+              <div class="flex items-center justify-between gap-gutter-sm pt-gutter-xs border-t border-outline-variant">
+                <div class="flex flex-col">
+                  <span class="text-body-sm text-success">Suggest: ${escapeHtml(target.name)}</span>
+                  <span class="font-mono text-mono-sm text-outline tabular-nums">${target.utilization}% → ${newUtil}% load</span>
+                </div>
+                <button
+                  type="button"
+                  data-reassign-task="${task.id}"
+                  data-reassign-to="${escapeHtml(target.name)}"
+                  class="reassign-btn px-gutter-sm py-gutter-xs rounded bg-primary text-on-primary font-label text-label-sm hover:bg-primary-container transition-colors duration-state-change shrink-0"
+                >
+                  Apply
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        container.querySelectorAll('.reassign-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const taskId = btn.getAttribute('data-reassign-task');
+            const toName = btn.getAttribute('data-reassign-to');
+            const task = state.tasks.find(t => t.id === taskId);
+            if (task && toName) {
+              task.owner = toName;
+              renderAll();
+            }
+          });
+        });
+      }
+
+      function renderAll() {
+        const workloads = computeWorkload();
+        renderHeaderSummary(workloads);
+        renderTopActions(workloads);
+        renderApprovals();
+        renderOverdueAndRisk();
+        renderWorkloadTable(workloads);
+        renderAbsencePanel(workloads);
+      }
+
+      function parseCSV(text) {
+        const lines = text.trim().split(/\r?\n/).filter(Boolean);
+        if (lines.length < 2) return [];
+        const headers = lines[0].split(',').map(h => h.trim().toLowerCase());
+        return lines.slice(1).map(line => {
+          const cols = line.split(',').map(c => c.trim());
+          const obj = {};
+          headers.forEach((h, i) => {
+            obj[h] = cols[i] !== undefined ? cols[i] : '';
+          });
+          return obj;
+        });
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      document.getElementById('absent-select').addEventListener('change', (e) => {
+        state.absentMemberName = e.target.value;
+        renderAll();
+      });
+
+      document.getElementById('btn-load-sample').addEventListener('click', cloneSample);
+
+      document.getElementById('btn-upload-team').addEventListener('click', () => {
+        document.getElementById('team-csv-input').click();
+      });
+
+      document.getElementById('btn-upload-tasks').addEventListener('click', () => {
+        document.getElementById('tasks-csv-input').click();
+      });
+
+      document.getElementById('team-csv-input').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const rows = parseCSV(ev.target.result);
+          if (rows.length > 0) {
+            state.team = rows.map((r, i) => ({
+              id: r.id || `member-${i}`,
+              name: r.name || `Member ${i + 1}`,
+              role: r.role || 'Team Member',
+              department: r.department || 'General',
+              capacity: Number(r.capacity || r.capacity_hours) || 40
+            }));
+            state.companyName = file.name.replace(/\.csv$/i, '') || 'Uploaded Team';
+            state.absentMemberName = state.team[0] ? state.team[0].name : '';
+            renderAll();
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      document.getElementById('tasks-csv-input').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const rows = parseCSV(ev.target.result);
+          if (rows.length > 0) {
+            state.tasks = rows.map((r, i) => ({
+              id: r.id || `TSK-${i + 1}`,
+              title: r.title || r.task || `Task ${i + 1}`,
+              owner: r.owner || (state.team[0] ? state.team[0].name : 'Unassigned'),
+              due: r.due || r.due_date || 'Dec 10',
+              hours: Number(r.hours) || 8,
+              status: (r.status || 'on-track').toLowerCase(),
+              risk: r.risk || '',
+              approval: String(r.approval || r.requires_approval).toLowerCase() === 'true',
+              approvalImpact: r.impact || r.approval_impact || '',
+              priority: Number(r.priority) || (i + 1)
+            }));
+            renderAll();
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      // Initialize with sample company on first load
+      cloneSample();
+    })();
+  </script>
+
+
+</body></html>
